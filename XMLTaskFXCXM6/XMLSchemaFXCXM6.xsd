@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- saját egyszerű típusok -->
+
+    <!-- kód, max 5 karakter -->
+    <xs:simpleType name="kodTipus">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- név -->
+    <xs:simpleType name="nevTipus">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- mennyiség -->
+    <xs:simpleType name="mennyisegTipus">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ár (Ft) -->
+    <xs:simpleType name="arTipus">
+        <xs:restriction base="xs:nonNegativeInteger"/>
+    </xs:simpleType>
+
+    <!-- mértékegységek -->
+    <xs:simpleType name="mertekegysegTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="KG"/>
+            <xs:enumeration value="L"/>
+            <xs:enumeration value="DB"/>
+            <xs:enumeration value="CS"/>
+            <xs:enumeration value="ADAG"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- hőmérséklet -->
+    <xs:simpleType name="homersekletTipus">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="-30"/>
+            <xs:maxInclusive value="40"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- telefonszám -->
+    <xs:simpleType name="telszTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[+0-9][0-9 \-]{6,19}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- irányítószám -->
+    <xs:simpleType name="irszTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- nehézség -->
+    <xs:simpleType name="nehezsegTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="könnyű"/>
+            <xs:enumeration value="közepes"/>
+            <xs:enumeration value="nehéz"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- globális elemek (ref-hez) -->
+    <xs:element name="MEgyseg" type="mertekegysegTipus"/>
+    <xs:element name="Telsz" type="telszTipus"/>
+
+    <!-- komplex típusok -->
+
+    <!-- cím (összetett) -->
+    <xs:complexType name="cimTipus">
+        <xs:sequence>
+            <xs:element name="IrSz" type="irszTipus"/>
+            <xs:element name="Varos" type="nevTipus"/>
+            <xs:element name="UHsz" type="nevTipus"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="raktarhelyTipus">
+        <xs:sequence>
+            <xs:element name="Rnev" type="nevTipus"/>
+            <xs:element name="Homerseklet" type="homersekletTipus"/>
+            <xs:element name="Kapacitas" type="xs:positiveInteger"/>
+        </xs:sequence>
+        <xs:attribute name="Rkod" type="kodTipus" use="required"/>
+    </xs:complexType>
+
+    <!-- beszállító, több Telsz -->
+    <xs:complexType name="beszallitoTipus">
+        <xs:sequence>
+            <xs:element name="Bnev" type="nevTipus"/>
+            <xs:element ref="Telsz" maxOccurs="unbounded"/>
+            <xs:element name="Cim" type="cimTipus"/>
+        </xs:sequence>
+        <xs:attribute name="Bkod" type="kodTipus" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="alapanyagTipus">
+        <xs:sequence>
+            <xs:element name="Anev" type="nevTipus"/>
+            <xs:element name="Menny" type="mennyisegTipus"/>
+            <xs:element ref="MEgyseg"/>
+            <xs:element name="BeszAr" type="arTipus"/>
+        </xs:sequence>
+        <xs:attribute name="Akod" type="kodTipus" use="required"/>
+        <xs:attribute name="Rkod" type="kodTipus" use="required"/>
+        <xs:attribute name="Bkod" type="kodTipus" use="required"/>
+    </xs:complexType>
+
+    <!-- M:N kapcsolat tulajdonságai -->
+    <xs:complexType name="felhasznalasTipus">
+        <xs:sequence>
+            <xs:element name="Menny" type="mennyisegTipus"/>
+            <xs:element ref="MEgyseg"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- kapcsoló elemek -->
+    <xs:complexType name="alapanyagHivatkozasTipus">
+        <xs:complexContent>
+            <xs:extension base="felhasznalasTipus">
+                <xs:attribute name="Akod" type="kodTipus" use="required"/>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="felkesztermekHivatkozasTipus">
+        <xs:complexContent>
+            <xs:extension base="felhasznalasTipus">
+                <xs:attribute name="FTkod" type="kodTipus" use="required"/>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="felkesztermekTipus">
+        <xs:sequence>
+            <xs:element name="FTnev" type="nevTipus"/>
+            <xs:element name="Menny" type="xs:nonNegativeInteger"/>
+            <xs:element name="LejaratiIdo" type="xs:date"/>
+            <!-- M:N -->
+            <xs:element name="AlapanyagFelkesztermekhez" type="alapanyagHivatkozasTipus" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="FTkod" type="kodTipus" use="required"/>
+        <xs:attribute name="Rkod" type="kodTipus" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="receptTipus">
+        <xs:sequence>
+            <xs:element name="ElkeszitesiIdo" type="xs:positiveInteger"/>
+            <xs:element name="Adag" type="xs:positiveInteger"/>
+            <xs:element name="Nehezseg" type="nehezsegTipus"/>
+        </xs:sequence>
+        <xs:attribute name="RCkod" type="kodTipus" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="kesztermekTipus">
+        <xs:sequence>
+            <xs:element name="KTnev" type="nevTipus"/>
+            <xs:element name="Menny" type="xs:nonNegativeInteger"/>
+            <xs:element name="EladasiAr" type="arTipus"/>
+            <!-- 1:1 -->
+            <xs:element name="Recept" type="receptTipus"/>
+            <!-- M:N -->
+            <xs:element name="FelkesztermekKesztermekhez" type="felkesztermekHivatkozasTipus" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="AlapanyagKesztermekhez" type="alapanyagHivatkozasTipus" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="KTkod" type="kodTipus" use="required"/>
+    </xs:complexType>
+
+    <!-- gyökérelem -->
+    <xs:element name="Konyha_FXCXM6">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Raktarhely" type="raktarhelyTipus" maxOccurs="unbounded"/>
+                <xs:element name="Beszallito" type="beszallitoTipus" maxOccurs="unbounded"/>
+                <xs:element name="Alapanyag" type="alapanyagTipus" maxOccurs="unbounded"/>
+                <xs:element name="Felkesztermek" type="felkesztermekTipus" maxOccurs="unbounded">
+                    <!-- egy alapanyag csak egyszer -->
+                    <xs:unique name="felkeszAlapanyagEgyedi">
+                        <xs:selector xpath="AlapanyagFelkesztermekhez"/>
+                        <xs:field xpath="@Akod"/>
+                    </xs:unique>
+                </xs:element>
+                <xs:element name="Kesztermek" type="kesztermekTipus" maxOccurs="unbounded">
+                    <!-- egy tétel csak egyszer -->
+                    <xs:unique name="keszFelkeszEgyedi">
+                        <xs:selector xpath="FelkesztermekKesztermekhez"/>
+                        <xs:field xpath="@FTkod"/>
+                    </xs:unique>
+                    <xs:unique name="keszAlapanyagEgyedi">
+                        <xs:selector xpath="AlapanyagKesztermekhez"/>
+                        <xs:field xpath="@Akod"/>
+                    </xs:unique>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+
+        <!-- PK -->
+        <xs:key name="raktarhelyKulcs">
+            <xs:selector xpath="Raktarhely"/>
+            <xs:field xpath="@Rkod"/>
+        </xs:key>
+        <xs:key name="beszallitoKulcs">
+            <xs:selector xpath="Beszallito"/>
+            <xs:field xpath="@Bkod"/>
+        </xs:key>
+        <xs:key name="alapanyagKulcs">
+            <xs:selector xpath="Alapanyag"/>
+            <xs:field xpath="@Akod"/>
+        </xs:key>
+        <xs:key name="felkesztermekKulcs">
+            <xs:selector xpath="Felkesztermek"/>
+            <xs:field xpath="@FTkod"/>
+        </xs:key>
+        <xs:key name="kesztermekKulcs">
+            <xs:selector xpath="Kesztermek"/>
+            <xs:field xpath="@KTkod"/>
+        </xs:key>
+        <xs:key name="receptKulcs">
+            <xs:selector xpath="Kesztermek/Recept"/>
+            <xs:field xpath="@RCkod"/>
+        </xs:key>
+
+        <!-- FK -->
+        <xs:keyref name="alapanyagRaktarFK" refer="raktarhelyKulcs">
+            <xs:selector xpath="Alapanyag"/>
+            <xs:field xpath="@Rkod"/>
+        </xs:keyref>
+        <xs:keyref name="alapanyagBeszallitoFK" refer="beszallitoKulcs">
+            <xs:selector xpath="Alapanyag"/>
+            <xs:field xpath="@Bkod"/>
+        </xs:keyref>
+        <xs:keyref name="felkesztermekRaktarFK" refer="raktarhelyKulcs">
+            <xs:selector xpath="Felkesztermek"/>
+            <xs:field xpath="@Rkod"/>
+        </xs:keyref>
+        <xs:keyref name="felkeszAlapanyagFK" refer="alapanyagKulcs">
+            <xs:selector xpath="Felkesztermek/AlapanyagFelkesztermekhez"/>
+            <xs:field xpath="@Akod"/>
+        </xs:keyref>
+        <xs:keyref name="keszFelkeszFK" refer="felkesztermekKulcs">
+            <xs:selector xpath="Kesztermek/FelkesztermekKesztermekhez"/>
+            <xs:field xpath="@FTkod"/>
+        </xs:keyref>
+        <xs:keyref name="keszAlapanyagFK" refer="alapanyagKulcs">
+            <xs:selector xpath="Kesztermek/AlapanyagKesztermekhez"/>
+            <xs:field xpath="@Akod"/>
+        </xs:keyref>
+    </xs:element>
+
+</xs:schema>

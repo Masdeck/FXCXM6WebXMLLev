@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Konyha_FXCXM6 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="XMLSchemaFXCXM6.xsd">
+
+    <!-- Raktárhelyek -->
+    <Raktarhely Rkod="K">
+        <Rnev>Konyha</Rnev>
+        <Homerseklet>22</Homerseklet>
+        <Kapacitas>150</Kapacitas>
+    </Raktarhely>
+    <Raktarhely Rkod="P">
+        <Rnev>Pult</Rnev>
+        <Homerseklet>20</Homerseklet>
+        <Kapacitas>50</Kapacitas>
+    </Raktarhely>
+    <Raktarhely Rkod="H">
+        <Rnev>Hűtőkamra</Rnev>
+        <Homerseklet>4</Homerseklet>
+        <Kapacitas>300</Kapacitas>
+    </Raktarhely>
+    <Raktarhely Rkod="F">
+        <Rnev>Fagyasztó</Rnev>
+        <Homerseklet>-18</Homerseklet>
+        <Kapacitas>200</Kapacitas>
+    </Raktarhely>
+    <Raktarhely Rkod="R">
+        <Rnev>Raktár</Rnev>
+        <Homerseklet>18</Homerseklet>
+        <Kapacitas>500</Kapacitas>
+    </Raktarhely>
+
+    <!-- Beszállítók -->
+    <Beszallito Bkod="B001">
+        <Bnev>Békás Kft.</Bnev>
+        <Telsz>+36 20 345 6789</Telsz>
+        <Telsz>+36 42 512 300</Telsz>
+        <Cim>
+            <IrSz>4440</IrSz>
+            <Varos>Nyíregyháza</Varos>
+            <UHsz>Tiszavasvári út 66.</UHsz>
+        </Cim>
+    </Beszallito>
+    <Beszallito Bkod="B002">
+        <Bnev>Ádi-Frucht Kft.</Bnev>
+        <Telsz>+36 30 987 6543</Telsz>
+        <Cim>
+            <IrSz>3910</IrSz>
+            <Varos>Tokaj</Varos>
+            <UHsz>Tarcali út 34.</UHsz>
+        </Cim>
+    </Beszallito>
+    <Beszallito Bkod="B003">
+        <Bnev>Matusz Vad Kft.</Bnev>
+        <Telsz>+36 70 555 0123</Telsz>
+        <Cim>
+            <IrSz>1103</IrSz>
+            <Varos>Budapest</Varos>
+            <UHsz>Kőér utca 3.</UHsz>
+        </Cim>
+    </Beszallito>
+    <Beszallito Bkod="B004">
+        <Bnev>Metro</Bnev>
+        <Telsz>06-1-234-5678</Telsz>
+        <Telsz>06-42-555-100</Telsz>
+        <Cim>
+            <IrSz>4400</IrSz>
+            <Varos>Nyíregyháza</Varos>
+            <UHsz>Debreceni út</UHsz>
+        </Cim>
+    </Beszallito>
+    <Beszallito Bkod="B005">
+        <Bnev>Baromfiudvar</Bnev>
+        <Telsz>06-52-316-4890</Telsz>
+        <Cim>
+            <IrSz>4405</IrSz>
+            <Varos>Nyíregyháza</Varos>
+            <UHsz>Debreceni út 113.</UHsz>
+        </Cim>
+    </Beszallito>
+    <Beszallito Bkod="B006">
+        <Bnev>Szarvas-Fish Kft.</Bnev>
+        <Telsz>06-62-701-2345</Telsz>
+        <Cim>
+            <IrSz>5561</IrSz>
+            <Varos>Békésszentandrás</Varos>
+            <UHsz>Anna-ligeti lkp. 1.</UHsz>
+        </Cim>
+    </Beszallito>
+
+    <!-- Alapanyagok -->
+    <Alapanyag Akod="4057" Rkod="H" Bkod="B001">
+        <Anev>AÉ. VAJ/BELGA VAJ</Anev>
+        <Menny>5</Menny>
+        <MEgyseg>KG</MEgyseg>
+        <BeszAr>4399</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4032" Rkod="H" Bkod="B002">
+        <Anev>AÉ. BURGONYA/GLOBAL</Anev>
+        <Menny>20</Menny>
+        <MEgyseg>KG</MEgyseg>
+        <BeszAr>345</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4033" Rkod="H" Bkod="B002">
+        <Anev>AÉ. ÚJHAGYMA</Anev>
+        <Menny>12</Menny>
+        <MEgyseg>CS</MEgyseg>
+        <BeszAr>250</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4030" Rkod="H" Bkod="B002">
+        <Anev>AÉ. SNIDLING</Anev>
+        <Menny>0.6</Menny>
+        <MEgyseg>KG</MEgyseg>
+        <BeszAr>7716</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4056" Rkod="F" Bkod="B006">
+        <Anev>AÉ. HARCSAFILÉ/LÉDIG</Anev>
+        <Menny>63</Menny>
+        <MEgyseg>KG</MEgyseg>
+        <BeszAr>3390</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4095" Rkod="H" Bkod="B004">
+        <Anev>AÉ. TOJÁS</Anev>
+        <Menny>122</Menny>
+        <MEgyseg>DB</MEgyseg>
+        <BeszAr>80</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4109" Rkod="R" Bkod="B001">
+        <Anev>AÉ. LISZT/BL55</Anev>
+        <Menny>20</Menny>
+        <MEgyseg>KG</MEgyseg>
+        <BeszAr>239</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4072" Rkod="R" Bkod="B004">
+        <Anev>AÉ. MORZSA/RUSZTIKUS</Anev>
+        <Menny>4</Menny>
+        <MEgyseg>KG</MEgyseg>
+        <BeszAr>729</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4073" Rkod="R" Bkod="B004">
+        <Anev>AÉ. MORZSA/PANKÓ</Anev>
+        <Menny>6.3</Menny>
+        <MEgyseg>KG</MEgyseg>
+        <BeszAr>1309</BeszAr>
+    </Alapanyag>
+    <Alapanyag Akod="4110" Rkod="H" Bkod="B004">
+        <Anev>AÉ. TEJ/1,5%</Anev>
+        <Menny>30</Menny>
+        <MEgyseg>L</MEgyseg>
+        <BeszAr>399</BeszAr>
+    </Alapanyag>
+
+    <!-- Félkésztermékek -->
+    <Felkesztermek FTkod="7012" Rkod="F">
+        <FTnev>FT. HARCSAFILÉ/RÁNTOTT</FTnev>
+        <Menny>15</Menny>
+        <LejaratiIdo>2026-12-31</LejaratiIdo>
+        <!-- Felhasznált alapanyagok -->
+        <AlapanyagFelkesztermekhez Akod="4056">
+            <Menny>0.18</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+        <AlapanyagFelkesztermekhez Akod="4095">
+            <Menny>0.7</Menny>
+            <MEgyseg>DB</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+        <AlapanyagFelkesztermekhez Akod="4109">
+            <Menny>0.03</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+        <AlapanyagFelkesztermekhez Akod="4072">
+            <Menny>0.05</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+        <AlapanyagFelkesztermekhez Akod="4073">
+            <Menny>0.05</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+    </Felkesztermek>
+    <Felkesztermek FTkod="7013" Rkod="H">
+        <FTnev>FT. BURGONYAPÜRÉ</FTnev>
+        <Menny>10</Menny>
+        <LejaratiIdo>2026-12-14</LejaratiIdo>
+        <!-- Felhasznált alapanyagok -->
+        <AlapanyagFelkesztermekhez Akod="4032">
+            <Menny>0.25</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+        <AlapanyagFelkesztermekhez Akod="4057">
+            <Menny>0.02</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+        <AlapanyagFelkesztermekhez Akod="4110">
+            <Menny>0.05</Menny>
+            <MEgyseg>L</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+    </Felkesztermek>
+    <Felkesztermek FTkod="7014" Rkod="H">
+        <FTnev>FT. PALACSINTATÉSZTA</FTnev>
+        <Menny>8</Menny>
+        <LejaratiIdo>2026-12-12</LejaratiIdo>
+        <!-- Felhasznált alapanyagok -->
+        <AlapanyagFelkesztermekhez Akod="4109">
+            <Menny>0.1</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+        <AlapanyagFelkesztermekhez Akod="4095">
+            <Menny>1</Menny>
+            <MEgyseg>DB</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+        <AlapanyagFelkesztermekhez Akod="4110">
+            <Menny>0.2</Menny>
+            <MEgyseg>L</MEgyseg>
+        </AlapanyagFelkesztermekhez>
+    </Felkesztermek>
+
+    <!-- Késztermékek -->
+    <Kesztermek KTkod="1028">
+        <KTnev>Rántott harcsafilé vajas újhagymás burgonyával</KTnev>
+        <Menny>2</Menny>
+        <EladasiAr>4290</EladasiAr>
+        <!-- Recept -->
+        <Recept RCkod="RC01">
+            <ElkeszitesiIdo>25</ElkeszitesiIdo>
+            <Adag>1</Adag>
+            <Nehezseg>közepes</Nehezseg>
+        </Recept>
+        <!-- Felhasznált félkésztermékek -->
+        <FelkesztermekKesztermekhez FTkod="7012">
+            <Menny>1</Menny>
+            <MEgyseg>ADAG</MEgyseg>
+        </FelkesztermekKesztermekhez>
+        <!-- Felhasznált alapanyagok -->
+        <AlapanyagKesztermekhez Akod="4057">
+            <Menny>0.02</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagKesztermekhez>
+        <AlapanyagKesztermekhez Akod="4032">
+            <Menny>0.2</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagKesztermekhez>
+        <AlapanyagKesztermekhez Akod="4033">
+            <Menny>0.2</Menny>
+            <MEgyseg>CS</MEgyseg>
+        </AlapanyagKesztermekhez>
+        <AlapanyagKesztermekhez Akod="4030">
+            <Menny>0.01</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagKesztermekhez>
+    </Kesztermek>
+    <Kesztermek KTkod="1029">
+        <KTnev>Rántott harcsafilé burgonyapürével</KTnev>
+        <Menny>3</Menny>
+        <EladasiAr>3990</EladasiAr>
+        <!-- Recept -->
+        <Recept RCkod="RC02">
+            <ElkeszitesiIdo>20</ElkeszitesiIdo>
+            <Adag>1</Adag>
+            <Nehezseg>könnyű</Nehezseg>
+        </Recept>
+        <!-- Felhasznált félkésztermékek -->
+        <FelkesztermekKesztermekhez FTkod="7012">
+            <Menny>1</Menny>
+            <MEgyseg>ADAG</MEgyseg>
+        </FelkesztermekKesztermekhez>
+        <FelkesztermekKesztermekhez FTkod="7013">
+            <Menny>1</Menny>
+            <MEgyseg>ADAG</MEgyseg>
+        </FelkesztermekKesztermekhez>
+        <!-- Felhasznált alapanyagok -->
+        <AlapanyagKesztermekhez Akod="4030">
+            <Menny>0.01</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagKesztermekhez>
+    </Kesztermek>
+    <Kesztermek KTkod="1030">
+        <KTnev>Vajas palacsinta</KTnev>
+        <Menny>5</Menny>
+        <EladasiAr>1490</EladasiAr>
+        <!-- Recept -->
+        <Recept RCkod="RC03">
+            <ElkeszitesiIdo>15</ElkeszitesiIdo>
+            <Adag>2</Adag>
+            <Nehezseg>könnyű</Nehezseg>
+        </Recept>
+        <!-- Felhasznált félkésztermékek -->
+        <FelkesztermekKesztermekhez FTkod="7014">
+            <Menny>2</Menny>
+            <MEgyseg>ADAG</MEgyseg>
+        </FelkesztermekKesztermekhez>
+        <!-- Felhasznált alapanyagok -->
+        <AlapanyagKesztermekhez Akod="4057">
+            <Menny>0.01</Menny>
+            <MEgyseg>KG</MEgyseg>
+        </AlapanyagKesztermekhez>
+    </Kesztermek>
+
+</Konyha_FXCXM6>
